@@ -16,7 +16,7 @@ On this page, you can find an explanation of how to create, edit, delete Network
   - [Attach Network Interface to the VM](#attach-network-interface-to-the-vm)
 
 ## Networks page
-To get to the *Networks page*, select the **Networking**  from the VIRTUAL DATACENTER block in the *side-bar menu* and click the **Networks TAB:**:
+To get to the *Networks page*, select the **Networking** from the VIRTUAL DATACENTER block in the *side-bar menu* and click the **Networks TAB:**:
 ![](../../../assets/images/networks/net-1.png?width=15pc&classes=border,shadow) 
 ![](../../../assets/images/networks/net-13.png?width=20pc&classes=border,shadow) 
 
