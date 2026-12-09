@@ -18,10 +18,10 @@ Server Group defines how its Virtual Machines are placed on physical hosts: on t
 For example, place VMs on different hosts to keep your application available if one host fails.
 
 Each Server Group has one of the following **policies**:
-- *Affinity* - VMs must run on the same physical host. Otherwise, the VM will not be created.
-- *Anti-affinity* - VMs must run on different physical hosts. Otherwise, the VM will not be created.
-- *Soft affinity* - VMs run on the same physical host when possible. Otherwise, the VM can be created on another host.
-- *Soft anti-affinity* - VMs run on different physical hosts when possible. Otherwise, the VM can be created on a shared host.
+- **Affinity** - VMs must run on the same physical host. Otherwise, the VM will not be created.
+- **Anti-affinity** - VMs must run on different physical hosts. Otherwise, the VM will not be created.
+- **Soft affinity** - VMs run on the same physical host when possible. Otherwise, the VM can be created on another host.
+- **Soft anti-affinity** - VMs run on different physical hosts when possible. Otherwise, the VM can be created on a shared host.
 
 {{% notice note %}}
 📌 Server Group can be assigned to the VM only during VM creation and cannot be changed later. 
@@ -42,11 +42,7 @@ This list also includes the default Server Groups that were created automaticall
 
 For each Server Group, the table shows:
 - *Name* and *ID* of the Server Group;
-- *Policy* - main Server Group rule: 
-  - **affinity** - VMs must run on the same physical host. Otherwise, the VM will not be created.
-  - **anti-affinity** - VMs must run on different physical hosts. Otherwise, the VM will not be created.
-  - **soft affinity** - VMs run on the same physical host when possible. Otherwise, the VM can be created on another host.
-  - **soft anti-affinity** - VMs run on different physical hosts when possible. Otherwise, the VM can be created on a shared host;
+- *Policy* - main Server Group rule: (affinity, anti-affinity, soft affinity, soft anti-affinity according to [Server Group](#server-group))
 - *Max servers per host* - the maximum number of VMs from this group on one physical host (only for the Anti-affinity policy);
 - *Members count* and *Members* - the number and the list of VMs in the Server Group;
 - *Region* - the region where the Server Group is created.
@@ -80,7 +76,7 @@ To add a VM in a Server Group, do the following:
 - go to the *Virtual Machines page* and click on the CREATE VM icon in the upper left corner;
 - fill in the standard VM creation form (see [Create Linux Virtual Machine](#create-linux-virtual-machine) or [Create Windows Virtual Machine](#create-windows-virtual-machine) for details);
 - check the **Advanced settings** checkbox at the bottom of the form to expand additional options;
-- select the required Server Group in the *Server group* field and click on the CREATE icon.
+- select the required [Server Group](#server-group) in the *Server group* field and click on the CREATE icon.
 
 ![](../../../assets/images/vms/41.png?width=30pc&classes=border,shadow)
 
