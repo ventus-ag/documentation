@@ -228,6 +228,14 @@ This example installs the Telnet Client feature during the VM initialization pro
 
 ## Create a Virtual Machine in a Server Group
 
+A Server Group defines how its VMs are placed on physical hosts. Each Server Group has one of the following **policies**:
+- **Affinity** - VMs must run on the same physical host. Otherwise, the VM will not be created.
+- **Anti-affinity** - VMs must run on different physical hosts. Otherwise, the VM will not be created.
+- **Soft affinity** - VMs run on the same physical host when possible. Otherwise, the VM can be created on another host.
+- **Soft anti-affinity** - VMs run on different physical hosts when possible. Otherwise, the VM can be created on a shared host.
+
+For more details, see [Server Groups](https://docs.ventuscloud.eu/products/compute/server-groups/#server-group).
+
 {{% notice note %}}
 📌 A Server Group can be assigned only during VM creation and cannot be changed later.
 {{% /notice %}}
