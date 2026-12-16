@@ -12,6 +12,7 @@ On this page, you can find an explanation of how to create, resize, delete Linux
   - [Create Windows Virtual Machine](#create-windows-virtual-machine)
   - [Create a Windows VM with a predefined password via CLI](#create-a-windows-vm-with-a-predefined-password-via-cli)
   - [Create a Virtual Machine with Cloud-init](#create-a-virtual-machine-with-cloud-init)
+  - [Create a Virtual Machine in a Server Group](#create-a-virtual-machine-in-a-server-group)
   - [Virtual Machine details page](#virtual-machine-details-page)
   - [Download RDP File](#download-rdp-file)
   - [Activate/Deactivate Interface](#activatedeactivate-interface)
@@ -30,11 +31,12 @@ On this page, you can find an explanation of how to create, resize, delete Linux
 {{% notice note %}}
 In the Cloud Console you can create Windows and Linux Virtual Machines from official and custom images, snapshots or volumes.
 {{% /notice %}}
-To get to the *Virtual Machines page*, select the **Virtual Machines** from the VIRTUAL DATACENTER block in the *side-bar menu*:
-![](../../../assets/images/vms/1.png?width=15pc&classes=border,shadow)  
+To get to the *Virtual Machines page*, select the **Virtual Machines** from the VIRTUAL DATACENTER block in the *side-bar menu* and click the **Virtual Machines TAB**:
+![](../../../assets/images/vms/1.png?width=15pc&classes=border,shadow)
+![](../../../assets/images/vms/37.png?width=20pc&classes=border,shadow) 
 
 On this page you can find all created Virtual Machines in the current Project of the selected Organization, with the *Create button, Search bar* and *Actions icon*, which opens a list of available management actions for the selected VM:
-![](../../../assets/images/vms/2.png?classes=border,shadow)   
+![](../../../assets/images/vms/1.1.1.png?classes=border,shadow)   
 
 **Actions** icon opens the next list of available management actions:  
 - *Associate Floating IP* - assigns a public IP address to the VM, making it accessible from the internet (useful if the VM is in a private network).  
@@ -47,6 +49,7 @@ On this page you can find all created Virtual Machines in the current Project of
 - *Delete* - permanently removes the VM.  
 - *Remote console* - opens a web-based remote console to access the VM directly.  
 - *Download RDP file* - available only for Windows VMs; downloads a Remote Desktop Protocol file to enable remote connection.  
+
 
 ## Create Linux Virtual Machine
 To create new Linux VM, do the following:
@@ -82,6 +85,7 @@ To create new Linux VM, do the following:
   - *Delete Volume after VM deletion* – enable this option to automatically delete the volume when the VM is removed.  
   - *Advanced settings* - optional; check this box to expand additional fields:
     - *Cloud-init data* - a script or YAML config executed on the VM's first boot (see [Create a Virtual Machine with Cloud-init](#create-a-virtual-machine-with-cloud-init));
+    - *Server group* - optional; add the VM to an existing Server Group (see [Create a Virtual Machine in a Server Group](#create-a-virtual-machine-in-a-server-group));
     - *Tags* - assign one or more tags to the VM.
 
 After these steps, the newly created Linux VM will be added to the *Virtual Machine page* with the status ACTIVE:
@@ -126,6 +130,7 @@ To create new Windows VM, do the following:
   - *Delete Volume after VM deletion* – enable this option to automatically delete the volume when the VM is removed;  
   - *Advanced settings* - optional; check this box to expand additional fields:
     - *Cloud-init data* - a script or YAML config executed on the VM's first boot (see [Create a Virtual Machine with Cloud-init](#create-a-virtual-machine-with-cloud-init));
+    - *Server group* - optional; add the VM to an existing Server Group (see [Create a Virtual Machine in a Server Group](#create-a-virtual-machine-in-a-server-group));
     - *Tags* - assign one or more tags to the VM.
 
 After these steps, the newly created Windows VM will be added to the *Virtual Machine page* with the status ACTIVE:
@@ -221,12 +226,45 @@ Install-WindowsFeature -Name Telnet-Client
 This example installs the Telnet Client feature during the VM initialization process.
 ![](../../../assets/images/vms/2-init.png?width=50pc?classes=border,shadow)
 
+## Create a Virtual Machine in a Server Group
+
+A Server Group defines how its VMs are placed on physical hosts. Each Server Group has one of the following **policies**:
+- **Affinity** - VMs must run on the same physical host. Otherwise, the VM will not be created.
+- **Anti-affinity** - VMs must run on different physical hosts. Otherwise, the VM will not be created.
+- **Soft affinity** - VMs run on the same physical host when possible. Otherwise, the VM can be created on another host.
+- **Soft anti-affinity** - VMs run on different physical hosts when possible. Otherwise, the VM can be created on a shared host.
+
+For more details, see [Server Groups](https://docs.ventuscloud.eu/products/compute/server-groups/#server-group).
+
+{{% notice note %}}
+📌 A Server Group can be assigned only during VM creation and cannot be changed later.
+{{% /notice %}}
+
+To create a VM in a Server Group, do the following:
+- ensure that you have created a Server Group (see [Create Server Group](https://docs.ventuscloud.eu/products/compute/server-groups/#create-server-group));
+- go to the *Virtual Machines page* and click on the CREATE VM icon in the upper left corner;
+- fill in the standard VM creation form (see [Create Linux Virtual Machine](#create-linux-virtual-machine) or [Create Windows Virtual Machine](#create-windows-virtual-machine) for details);
+- check the **Advanced settings** checkbox at the bottom of the form to expand additional options;
+- select the required Server Group in the *Server group* field and click on the CREATE icon.
+
+![](../../../assets/images/vms/41.png?width=30pc&classes=border,shadow)
+
+After these steps, the VM will be created according to the policy of the selected Server Group and will be added to its *Members* list on the *Server Groups page*.
+
+{{% notice note %}}
+ℹ️ With the **Affinity** or **Anti-affinity** policy, the VM will not be created if no physical host meets the policy (or the *Max servers per host* limit).
+In this case, the VM will get the ERROR status.  
+
+With the **Soft affinity** or **Soft anti-affinity** policy, the VM will still be created.
+{{% /notice %}}
+
 ## Virtual Machine details page
 To open the *Virtual Machine details page*, click on the **Name** of the corresponding Virtual Machine:
 ![](../../../assets/images/vms/10.png?classes=border,shadow)
 
 This action will redirect you to the *Virtual Machine details page*, where you can find:
-- VM **details area** with actual information about it - name, ID, public IP, region, status, memory and image that was used for VM's creation:
+- VM **details area** with actual information about it - name, ID, public IP, region, status, memory and image that was used for VM's creation;  
+  if the VM belongs to a Server Group, its name and policy are also shown here:
 
 ![](../../../assets/images/vms/13.png?width=30pc&classes=border,shadow)
 
