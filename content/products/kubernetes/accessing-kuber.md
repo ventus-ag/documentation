@@ -268,6 +268,10 @@ Since we created an SSH Key Pair (see Prerequisites of this article), the public
 *Username* for Cluster nodes is **core.**  
 {{% /notice %}}
 
+{{% notice note %}}
+📌 The nodes of a Cluster without floating IPs (created with *Accessible on private network only* or switched later) answer on the private network only. Connect to them from a VM in the same network or over a VPN - see [Switch Floating IPs of the Nodes](https://docs.ventuscloud.eu/products/kubernetes/kubernetes-cluster/#switch-floating-ips-of-the-nodes).
+{{% /notice %}}
+
 Replace *username* and *10.11.22.333* in the command with your data and specify the appropriate path to your private key. In our example, the command will look like this:   
 `ssh -i ~/.ssh/id_rsa core@185.226.41.220`
 
