@@ -1,5 +1,5 @@
 baseURL = 'https://docs.ventuscloud.eu/'
-languageCode = "en-us"
+locale = "en-us"
 title = "EWW | ITandTEL Cloud Docs"
 theme = "hugo-theme-learn"
 
