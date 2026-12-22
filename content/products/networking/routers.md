@@ -44,7 +44,8 @@ To create new Router, do the following:
 ![](../../../assets/images/routers/3.png?width=35pc&classes=border,shadow)  
   - *Name* - set a name for the Router; 
   - *Description* - set a description for the new Router;
-  - *Enable external gateway* - select it if you want to use the router as a gateway for instances created in private network. In other words, it will let instances from private network access to internet. 
+  - *Enable external gateway* - select it if you want to use the router as a gateway for instances created in private network. In other words, it will let instances from private network access to internet; 
+  - *External network* - appears after *Enable external gateway* is selected; select the public Network for the Router's external gateway, by default the *public* Network is selected.
 
 After these steps, the newly created Router will be added to the *Routers page* with the status ACTIVE.  
 
@@ -61,15 +62,16 @@ To add Interfaces to the already created Router do the following:
 
 ![](../../../assets/images/routers/4.png?classes=border,shadow)  
 
-- click on the ADD INTERFACE icon:
+- click on the ADD INTERFACE icon:
 
 ![](../../../assets/images/routers/5.png?classes=border,shadow) 
 
-- select one of the available Subnets and click on the ADD icon:
+- select one of the available Subnets (shown as *network:subnet*) and click on the ADD icon:
 
 ![](../../../assets/images/routers/6.png?width=35pc&classes=border,shadow)
 
 {{% notice note %}}
+📌 Subnets of public Networks aren't available in this list.  
 📌 If Router was created with *Enabled external gateway* all Virtual Machines created in this Subnet will have access to the internet.
 {{% /notice %}}
 
