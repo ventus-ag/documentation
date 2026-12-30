@@ -23,6 +23,10 @@ On this page you can find all created Ports, related to the selected Network, wi
 
 ![](../../../assets/images/networks/24.png?classes=border,shadow)  
 
+{{% notice note %}}
+📌 Ports of the default *public* Network are read-only: you can't create new Ports there or manage existing ones. In other Networks you can create Ports and use all Port actions.
+{{% /notice %}}
+
 **Actions** icon opens the next list of available management actions for the selected Port:
 - *Edit* - this option is used to update selected Subnet (change Name and/or Admin State); 
 - *Delete* - this option is for Port removing.

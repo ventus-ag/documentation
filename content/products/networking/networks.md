@@ -20,10 +20,10 @@ To get to the *Networks page*, select the **Networking** from the VIRTUAL DA
 ![](../../../assets/images/networks/net-1.png?width=15pc&classes=border,shadow) 
 ![](../../../assets/images/networks/net-13.png?width=20pc&classes=border,shadow) 
 
-On this page you can find the default *public* Network, all your own Networks created in the current Project, and the Networks created during Cluster creation, with the *Create button*, *Search bar* and *Actions icon*, which opens a list of available management actions for the selected Network:
+On this page you can find the default *public* Network, all your own Networks created in the current Project, and the Networks created during Cluster creation, with the *Create button*, *Search bar* and *Actions icon*, which opens a list of available management actions for the selected Network:
 ![](../../../assets/images/networks/2.png?classes=border,shadow) 
 
-**Actions** icon opens the next list of available management actions, but isn't active for default public Network:
+**Actions** icon opens the next list of available management actions, but isn't active for public Networks (the default *public* Network and other external Networks):
 - *Edit* - this option is used to change the name and/or description of the selected Network;
 - *Delete* - this option is for Network removing.
 
@@ -70,7 +70,11 @@ After these steps, the newly created Subnet will be added to the *Subnets page*
 To open the *Network details page*, click on the **Name** of the corresponding network on the *Networks page*:
 ![](../../../assets/images/networks/4.png?classes=border,shadow) 
 
-This action will redirect you to the *Network details page*, where you can find network **details area** with actual information about it (name, ID), panel with available **quick actions** on the selected network (edit, delete) and **2 tabs**:
+This action will redirect you to the *Network details page*, where you can find network **details area** with actual information about it (name, ID), panel with available **quick actions** on the selected network (edit, delete) and **2 tabs**:
+
+{{% notice note %}}
+📌 For public Networks quick actions (edit, delete) and Subnet management actions aren't available. The default *public* Network is fully read-only, including its Ports. In other public (external) Networks you can manage only Ports.
+{{% /notice %}}
 
 **SUBNETS TAB** - list of all subnets associated with the selected network:
 ![](../../../assets/images/networks/23.png?classes=border,shadow)  
@@ -85,7 +89,7 @@ More information about Ports you can find here - [Ports](https://docs.ventusclou
 ## Edit Network
 
 {{% notice note %}}
-In Cloud Console default public Network can't be edited by User.
+In Cloud Console public Networks (the default *public* Network and other external Networks) can't be edited by User.
 {{% /notice %}}
 
 To edit the internal Network, do the following:
@@ -100,7 +104,7 @@ Alternatively, you can edit the Network from its *Network details page*, by clic
 ## Delete Network
 
 {{% notice note %}}
-In Cloud Console default public Network and internal Networks which interfaces are attached to other cloud resources can't be deleted.
+In Cloud Console public Networks and internal Networks which interfaces are attached to other cloud resources can't be deleted.
 {{% /notice %}}
 
 To delete the internal Network, do the following:

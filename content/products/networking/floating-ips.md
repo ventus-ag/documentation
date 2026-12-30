@@ -15,7 +15,7 @@ On this page, you can find an explanation of how to create, associate, edit, del
   - [Delete Floating IP](#delete-floating-ip)
 
 ## Floating IP
-Floating IP is an IP address allocated from Public network range by request and associated with specific project. You can assign Floating IP to any of your instances provisioned in private networks. This provides great flexibility in management of your network resources.
+Floating IP is an IP address allocated by request from the range of the selected public Network and associated with specific project. You can assign Floating IP to any of your instances provisioned in private networks. This provides great flexibility in management of your network resources.
 
 *Some of the key advantages provided by Floating IPs:*
 * Once Floating IP created - it will stay in your project until you explicitly delete it. Regardless if you delete resources to which it attached. It guarantees that you will have your stable static IP for as long as it needed for your infrastructure. 
@@ -25,7 +25,7 @@ Floating IP is an IP address allocated from Public network range by request and 
 
 You need to know that:  
 * Floating IP can be assigned only to instance provisioned in private network with configured router with external gateway.  
-* Only one Floating IP can be assigned to instance at one time.  
+* One Floating IP can be assigned to one fixed IP at one time.  
 * You can’t have Floating IP created from range of your private network.  
 
 ## Floating IPs page
@@ -45,7 +45,9 @@ On this page you can find all Floating IPs created in the current Project, with 
 ## Create Floating IP
 To create new Floating IP, do the following:
 - go to the *Floating IPs page* and click on the CREATE FLOATING IP icon in the upper left corner;
-- optionally, add the description on the next opened *Create Floating IP window* and click on the CREATE icon:    
+- fill in the form on the next opened *Create Floating IP window* and click on the CREATE icon:    
+  - *Public network* - select the public Network from which the Floating IP will be allocated; default *public* Network is preselected;
+  - *Description* - optionally, add the description.
 
 ![](../../../assets/images/networks/net-4.png?width=35pc&classes=border,shadow) 
 
@@ -76,7 +78,7 @@ To associate already created Floating IP with the VM's internal Interface or wit
 - identify the Floating IP, that you want to associate, on the *Floating IPs page*;
 - click on the **Actions** icon and select the **Associate** in the list of available options;  
 - select the resource to attach this floating IP to (Virtual Machine or Load Balancer):
-- select one of the available VM's internal Interfaces or available Load Balancer on the next opened window, and click on ASSOCIATE:
+- select one of the available VM's fixed IPs (shown as *VM name:IP*) or available Load Balancer on the next opened window, and click on ASSOCIATE:
 
 ![](../../../assets/images/networks/net-9.png?width=35pc&classes=border,shadow) 
 

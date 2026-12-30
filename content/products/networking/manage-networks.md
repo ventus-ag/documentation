@@ -55,7 +55,8 @@ To add additional Interface to the selected VM, do the following:
 
 {{% notice note %}}
 💡 You can select only Networks that have associated Subnets.   
-ℹ️ The Fixed IPs should be selected from the Allocation pools of the corresponding Subnet.
+ℹ️ The Fixed IPs should be selected from the Allocation pools of the corresponding Subnet.  
+ℹ️ The *Fixed IP* field isn't available for public Networks (the default *public* Network and other external Networks).
 {{% /notice %}}
 
 After these steps, the newly added Interface will appear in the NETWORKS & SECURITY TAB of the *selected VM detailed page* with the status ACTIVE.  
@@ -105,16 +106,18 @@ To associate already created Floating IP with the VM's internal Interfaces, do t
 - ensure that you have created Floating IP and it isn't already associated with other cloud Resources.    
   💡 To find information about how to create Floating IP use the article [Floating IPs](https://docs.ventuscloud.eu/products/networking/floating-ips/);
 - click on the **Actions** icon and select the **Associate Floating IP** in the list of available options;
-- select one of the available Floating IPs on the next opened window, and click on ASSOCIATE:
+- on the next opened window, select the *Fixed IP* of the Interface (if it has several IPs, choose which one the Floating IP will be associated with) and one of the available *Floating IPs*, then click on ASSOCIATE:
 
 ![](../../../assets/images/networks/net-19.png?width=35pc&classes=border,shadow)
 
 After these steps, the selected Floating IP will be attached with current VM, and this VM will become publicly available:
 ![](../../../assets/images/networks/net-20.png?classes=border,shadow) 
 
-If you need to disassociate Floating IP and to make your VM again publicly unavailable click on the **Actions** icon and select the **Disassociate Floating IP** in the list of available options:
-![](../../../assets/images/networks/net-21.png?classes=border,shadow) 
+If you need to disassociate Floating IP and to make your VM again publicly unavailable, do the following:
+- click on the **Actions** icon and select the **Disassociate Floating IP** in the list of available options;
+- in the opened *Disassociate floating IP window*, select the pair in the *Floating IP → Fixed IP* list and click on DISASSOCIATE:
+![](../../../assets/images/networks/net-21.png?width=35pc&classes=border,shadow)
 
-After confirmation your action on the next opened window the selected Virtual Machine will be again publicly unavailable.
+After these steps, the selected Floating IP will be disassociated from the fixed IP, and this IP of the Virtual Machine will be again publicly unavailable.
 
 💡 To manage Floating IPs you can also form *Floating IPs page*. To find detailed instructions about it, please, see the article - [Floating IPs](https://docs.ventuscloud.eu/products/networking/floating-ips/).
